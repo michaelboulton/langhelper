@@ -139,10 +139,7 @@ class Match extends Notifier<MatchState> {
         if (pick.key != from && pick.value != to) pick.key: pick.value,
       from: to,
     };
-    state = _round(
-      picks: picks,
-      revealed: picks.length == state.first.length,
-    );
+    state = _round(picks: picks, revealed: picks.length == state.first.length);
   }
 
   /// Show the result. A phrase with no partner is not right.

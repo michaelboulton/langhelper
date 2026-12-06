@@ -33,7 +33,9 @@ def studies(user, language="hr"):
 
 def test_the_seen_phrases_and_ten_more(deck_dir, make_apkg, clock):
     add_deck(deck_dir, make_apkg, "basics", OTHERS + PHRASES)
-    add_deck(deck_dir, make_apkg, "german", [("guid-de", "good day", "guten Tag")], "de")
+    add_deck(
+        deck_dir, make_apkg, "german", [("guid-de", "good day", "guten Tag")], "de"
+    )
     decks.import_decks()
     [basics] = [deck for deck in store.decks("user-1") if deck["language"] == "hr"]
     # The three notes that are no phrases, then two phrases.
