@@ -24,6 +24,7 @@ language-it-tag-name = Etichetta ISDT
 
 tab-breakdown = Analisi
 tab-cards = Carte
+tab-match = Abbina
 tab-progress = Progressi
 tab-audio = Lezioni audio
 locale-label = Lingua della pagina
@@ -287,6 +288,17 @@ listen-timeout = Nessun audio dopo { $seconds } s. Riprova.
 listen-made-by = { $model } ha letto questo.
 listen-play = Riproduci
 listen-pause = Pausa
+
+## The match tab
+
+match-intro = Scegli una frase, poi la sua traduzione nell'altra colonna. Una linea unisce le due. Vedi il risultato dopo l'ultima coppia, o con Controlla.
+match-language = Lingua:
+match-check = Controlla
+match-new-round = Nuovo turno
+match-score = { $right } su { $total } giuste
+match-no-cards = Ancora nessuna frase da abbinare. I mazzi di questa lingua hanno bisogno di carte con due o più parole.
+match-right = Giusto
+match-wrong = Sbagliato
 
 ## The progress tab
 

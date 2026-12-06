@@ -590,6 +590,33 @@ const _$FlashcardUserFieldMap = <String, String>{'id': 'id', 'name': 'name'};
 Map<String, dynamic> _$FlashcardUserToJson(FlashcardUser instance) =>
     <String, dynamic>{'id': instance.id, 'name': instance.name};
 
+MatchPair _$MatchPairFromJson(Map<String, dynamic> json) => MatchPair(
+  study: json['study'] as String,
+  english: json['english'] as String,
+);
+
+const _$MatchPairFieldMap = <String, String>{
+  'study': 'study',
+  'english': 'english',
+};
+
+Map<String, dynamic> _$MatchPairToJson(MatchPair instance) => <String, dynamic>{
+  'study': instance.study,
+  'english': instance.english,
+};
+
+MatchResponse _$MatchResponseFromJson(Map<String, dynamic> json) =>
+    MatchResponse(
+      pairs: (json['pairs'] as List<dynamic>)
+          .map((e) => MatchPair.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+const _$MatchResponseFieldMap = <String, String>{'pairs': 'pairs'};
+
+Map<String, dynamic> _$MatchResponseToJson(MatchResponse instance) =>
+    <String, dynamic>{'pairs': instance.pairs.map((e) => e.toJson()).toList()};
+
 UsersResponse _$UsersResponseFromJson(Map<String, dynamic> json) =>
     UsersResponse(
       me: json['me'] as String,

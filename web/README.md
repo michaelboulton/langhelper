@@ -583,6 +583,26 @@ feature shows as the `sub`. All other users see only the entry "My cards".
 "Read it aloud" uses the speech synthesis of the browser. The quality depends
 on the device, and some devices have no Croatian voice.
 
+### Match the phrases
+
+The "Match" tab shows two columns of five phrases from the decks of one
+language: the study language in one column and the English in the other. You
+select a phrase, then its translation, and a curve joins the two. The result
+shows after the last pair, or with Check before that. The two cards of each
+pair then have the same colour and number, a dashed curve marks a wrong pair,
+and a phrase with no partner is not right. The first column changes with each
+round.
+
+A match is not a review. It does not change the schedule of a card.
+
+The phrases of a round come from each deck of the language. A deck gives its
+phrases up to the last one that you saw as a card, and the next 10
+(`MATCH_EXTRA` in `store.py`). A deck that you did not start gives its first 10. A
+note is a phrase if its text in the study language has two words or more, and
+it has one accepted answer and no `/`. So a single word and a note with
+alternatives such as "Elle a/egli a" are never in a round. No two pairs of a
+round have a text in common.
+
 ### Flashcard API
 
 | Route | Purpose |
@@ -593,6 +613,7 @@ on the device, and some devices have no Croatian voice.
 | `POST /api/v1/reviews/{id}/rating` | The body is `{"rating": 1}` to `{"rating": 4}`. Changes the rating of the last answer to a card |
 | `GET /api/v1/flashcards/stats?deck=1&of=sub` | The numbers of the user, for one deck or for all. `of` is the `sub` of another user. If the user is not an admin, `of` gives 403 |
 | `GET /api/v1/flashcards/users` | The users whose numbers the user can see, as `{"me": ..., "admin": false, "users": [{"id": ..., "name": ...}]}`. The first entry is the user |
+| `GET /api/v1/flashcards/match?language=hr` | The pairs of one round of the Match tab, in a random order, as `{"pairs": [{"study": ..., "english": ...}]}`. Empty if the decks of the language have no phrase |
 | `GET /api/v1/decks/{id}/media/{name}` | An image or a sound clip of a card of the deck. `next` and `answer` give these addresses in `media`, as `{"kind": "image", "url": ...}` |
 
 Not done yet: a hint, "skip", "suspend this card", and the automatic suspend of
@@ -1781,6 +1802,9 @@ uses it for the links of an answer.
   font, because the web app loads the fallback fonts after the first frame,
   and the chips then change size.
 - A guess is a dashed curve. The curves of the selected word are thick.
+- With `axis: Axis.horizontal`, the linked chips are in two columns. A curve
+  then goes between the facing sides of the two chips. The Match tab uses
+  this for its phrases, and its dashed curve is a wrong pair.
 - With one curve or more, the layer has the semantics label `links: N`, the
   number of curves. The browser tests read it.
 
@@ -1869,6 +1893,26 @@ the golden image `app/test/flashcards/goldens/diff.png`. After a change of
 the look, write the image again with
 `flutter test --update-goldens test/flashcards/flashcards_test.dart` in
 `app/`, and look at it before the commit.
+
+### The Match tab
+
+`app/lib/match/` has the Match tab (see "Match the phrases"). The address of
+the tab is `/#/match`.
+
+| File | What it has |
+| ---- | ----------- |
+| `state.dart` | The two columns, the pairs of the user and the result, with `flutter_riverpod`. |
+| `match_tab.dart` | The title, the language list, the columns in a `LinkLayer`, the result and the buttons. |
+
+- The tab reads the decks one time, for the languages that have a deck. The
+  language list shows only with two languages or more.
+- A tap selects a phrase, and a tap in the other column makes the pair. A
+  phrase has one partner, so a new pair replaces an older pair of the two
+  phrases.
+- The server gives the pairs in a random order, and the app shuffles the
+  second column.
+
+The widget tests are in `app/test/match/`.
 
 ### The Explain panel
 

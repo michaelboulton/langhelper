@@ -347,6 +347,17 @@ class StatsResponse(Model):
     00:00 UTC."""
 
 
+class MatchPair(Model):
+    study: str
+    """The phrase in the study language."""
+    english: str
+
+
+class MatchResponse(Model):
+    pairs: list[MatchPair]
+    """One round, in a random order. No two pairs have a text in common."""
+
+
 # The "explain with AI" buttons
 
 
