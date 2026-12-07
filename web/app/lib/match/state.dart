@@ -31,7 +31,8 @@ class MatchState {
     this.error,
   });
 
-  /// The codes of the languages with a deck. Null until the decks load.
+  /// The codes of the languages with a deck: the first one is the language
+  /// of the first round. Null until the decks load.
   final List<String>? languages;
 
   /// The language of the round.

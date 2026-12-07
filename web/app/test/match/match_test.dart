@@ -50,8 +50,9 @@ void main() {
     await openMatch(tester, server);
     expect(address(tester), '/match');
     expect(server.matchQueries.single, {'language': 'hr'});
-    // One language with a deck: no list of languages.
-    expect(find.text('Language:'), findsNothing);
+    // The first round is of a language with a deck.
+    expect(find.text('Language:'), findsOne);
+    expect(find.text('Croatian'), findsOne);
     // The study language is in the first column.
     expect(
       tester.getCenter(find.text('Pijem kavu.')).dx,
@@ -99,13 +100,21 @@ void main() {
     expect(find.text('2 of 5 right'), findsOne);
     expect(find.byIcon(Icons.close), findsNWidgets(3));
 
-    await tap(tester, find.text('New round'));
-    expect(server.matchQueries, hasLength(2));
+    // Each study language is in the list, also one with no deck.
+    await tap(tester, find.text('Croatian'));
+    await tap(tester, find.text('German').last);
+    expect(server.matchQueries.last, {'language': 'de'});
     expect(find.text('2 of 5 right'), findsNothing);
-    // The columns swap.
+    // The columns swap with each round.
     expect(
       tester.getCenter(find.text('I drink coffee.')).dx,
       lessThan(tester.getCenter(find.text('Pijem kavu.')).dx),
     );
+
+    // A new round keeps the language.
+    await tap(tester, find.text('Check'));
+    await tap(tester, find.text('New round'));
+    expect(server.matchQueries, hasLength(3));
+    expect(server.matchQueries.last, {'language': 'de'});
   });
 }

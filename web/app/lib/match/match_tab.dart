@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../api/models.dart';
 import '../breakdown/links.dart';
 import '../breakdown/state.dart';
 import '../breakdown/tags.dart';
@@ -41,7 +42,8 @@ class MatchTab extends ConsumerWidget {
       breakdownProvider.select((state) => state.languages),
     );
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    final codes = state.languages ?? const <String>[];
+    // The study languages of the Breakdown tab, also one with no deck.
+    final study = names?.study.values.toList() ?? const <LanguageInfo>[];
     final error = state.error;
     final playable = state.first.length > 1;
     final status = error != null
@@ -66,28 +68,32 @@ class MatchTab extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(i18n.t('match-intro'), style: TextStyle(color: muted)),
-                if (codes.length > 1)
+                if (study.isNotEmpty)
                   Wrap(
                     spacing: 8,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(i18n.t('match-language')),
-                      DropdownButton<String>(
-                        value: state.language,
-                        onChanged: (code) {
-                          if (code == null) return;
-                          unawaited(match.newRound(language: code));
-                        },
-                        items: [
-                          for (final code in codes)
-                            DropdownMenuItem(
-                              value: code,
-                              child: Text(switch (names?.info(code)) {
-                                final info? => i18n.languageName(info),
-                                null => code,
-                              }),
-                            ),
-                        ],
+                      Semantics(
+                        label: i18n.t('match-language'),
+                        child: DropdownButton<String>(
+                          // Null until the first round knows its language.
+                          value:
+                              names?.study.containsKey(state.language) ?? false
+                              ? state.language
+                              : null,
+                          onChanged: (code) {
+                            if (code == null) return;
+                            unawaited(match.newRound(language: code));
+                          },
+                          items: [
+                            for (final info in study)
+                              DropdownMenuItem(
+                                value: info.code,
+                                child: Text(i18n.languageName(info)),
+                              ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

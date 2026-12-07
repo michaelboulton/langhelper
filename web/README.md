@@ -1904,8 +1904,10 @@ the tab is `/#/match`.
 | `state.dart` | The two columns, the pairs of the user and the result, with `flutter_riverpod`. |
 | `match_tab.dart` | The title, the language list, the columns in a `LinkLayer`, the result and the buttons. |
 
-- The tab reads the decks one time, for the languages that have a deck. The
-  language list shows only with two languages or more.
+- The language list has the study languages of the Breakdown tab. The tab
+  reads the decks one time, and the first round is of the first language
+  that has a deck. A language with no deck shows the note that it has no
+  phrases.
 - A tap selects a phrase, and a tap in the other column makes the pair. A
   phrase has one partner, so a new pair replaces an older pair of the two
   phrases.
