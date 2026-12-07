@@ -47,8 +47,8 @@ CREATE TABLE IF NOT EXISTS deck (
     reviews_per_day INTEGER NOT NULL,
     -- Size and mtime of the two files: the import only runs after a change.
     source_stamp TEXT NOT NULL,
-    -- JSON list for the tree on the page: the name of the package, then the
-    -- parts of the Anki name. Empty for a deck that is the whole package.
+    -- JSON list for the tree on the page: the name of the package and then
+    -- the parts of the Anki name. Empty for a deck that is the whole package.
     path TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS card (
