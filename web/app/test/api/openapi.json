@@ -2219,7 +2219,8 @@
           },
           "english": {
             "type": "string",
-            "title": "English"
+            "title": "English",
+            "description": "The phrase in English."
           }
         },
         "type": "object",

@@ -351,6 +351,7 @@ class MatchPair(Model):
     study: str
     """The phrase in the study language."""
     english: str
+    """The phrase in English."""
 
 
 class MatchResponse(Model):
