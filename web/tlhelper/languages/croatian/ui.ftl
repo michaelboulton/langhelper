@@ -24,6 +24,7 @@ language-it-tag-name = Oznaka ISDT
 
 tab-breakdown = Raščlamba
 tab-cards = Kartice
+tab-match = Spajanje
 tab-progress = Napredak
 tab-audio = Audio lekcije
 locale-label = Jezik stranice
@@ -289,6 +290,17 @@ listen-timeout = Nema zvuka nakon { $seconds } s. Pokušajte ponovno.
 listen-made-by = Ovo je pročitao model { $model }.
 listen-play = Reproduciraj
 listen-pause = Pauziraj
+
+## The match tab
+
+match-intro = Odaberite izraz, a zatim njegov prijevod u drugom stupcu. Crta spaja ta dva izraza. Rezultat vidite nakon zadnjeg para ili klikom na Provjeri.
+match-language = Jezik:
+match-check = Provjeri
+match-new-round = Nova runda
+match-score = Točno: { $right } od { $total }
+match-no-cards = Još nema izraza za spajanje. Špilovi ovog jezika trebaju kartice s dvije ili više riječi.
+match-right = Točno
+match-wrong = Pogrešno
 
 ## The progress tab
 

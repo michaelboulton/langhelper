@@ -511,6 +511,33 @@ class FlashcardUser {
 }
 
 @JsonSerializable()
+class MatchPair {
+  const MatchPair({required this.study, required this.english});
+
+  factory MatchPair.fromJson(Map<String, dynamic> json) =>
+      _$MatchPairFromJson(json);
+  Map<String, dynamic> toJson() => _$MatchPairToJson(this);
+  static const fields = _$MatchPairFieldMap;
+
+  /// The phrase in the study language.
+  final String study;
+  final String english;
+}
+
+@JsonSerializable()
+class MatchResponse {
+  const MatchResponse({required this.pairs});
+
+  factory MatchResponse.fromJson(Map<String, dynamic> json) =>
+      _$MatchResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$MatchResponseToJson(this);
+  static const fields = _$MatchResponseFieldMap;
+
+  /// One round, in a random order.
+  final List<MatchPair> pairs;
+}
+
+@JsonSerializable()
 class UsersResponse {
   const UsersResponse({
     required this.me,

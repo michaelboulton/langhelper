@@ -15,6 +15,7 @@ final decoders = <String, Object Function(Map<String, dynamic>)>{
   'explain.json': ExplainResponse.fromJson,
   'languages.json': LanguagesResponse.fromJson,
   'locales.json': LocalesResponse.fromJson,
+  'match.json': MatchResponse.fromJson,
   'next.json': NextResult.fromJson,
   'next_done.json': NextResult.fromJson,
   'questions.json': QuestionsResponse.fromJson,

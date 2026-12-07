@@ -329,6 +329,51 @@
         }
       }
     },
+    "/api/v1/flashcards/match": {
+      "get": {
+        "tags": [
+          "flashcards"
+        ],
+        "summary": "Match",
+        "description": "Phrases of the decks of one language with their English: the ones that\nthe user saw, and some after them. A match is not a review.",
+        "operationId": "match_api_v1_flashcards_match_get",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A code of /api/v1/languages.",
+              "title": "Language"
+            },
+            "description": "A code of /api/v1/languages."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/flashcards/stats": {
       "get": {
         "tags": [
@@ -2164,6 +2209,42 @@
           "locales"
         ],
         "title": "LocalesResponse"
+      },
+      "MatchPair": {
+        "properties": {
+          "study": {
+            "type": "string",
+            "title": "Study",
+            "description": "The phrase in the study language."
+          },
+          "english": {
+            "type": "string",
+            "title": "English"
+          }
+        },
+        "type": "object",
+        "required": [
+          "study",
+          "english"
+        ],
+        "title": "MatchPair"
+      },
+      "MatchResponse": {
+        "properties": {
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/MatchPair"
+            },
+            "type": "array",
+            "title": "Pairs",
+            "description": "One round, in a random order. No two pairs have a text in common."
+          }
+        },
+        "type": "object",
+        "required": [
+          "pairs"
+        ],
+        "title": "MatchResponse"
       },
       "Media": {
         "properties": {

@@ -117,6 +117,9 @@ class FakeServer {
   /// The query of each request for the numbers, in order.
   final statsQueries = <Map<String, String>>[];
 
+  /// The query of each request for a round of the Match tab, in order.
+  final matchQueries = <Map<String, String>>[];
+
   /// The bodies of the answers and of the ratings, in order.
   final answers = <Map<String, dynamic>>[];
   final ratings = <Map<String, dynamic>>[];
@@ -177,6 +180,9 @@ class FakeServer {
         return explain(request);
       case '/api/v1/flashcards/users':
         return json(users);
+      case '/api/v1/flashcards/match':
+        matchQueries.add(request.url.queryParameters);
+        return json(fixture('match.json'));
       case '/api/v1/flashcards/stats':
         statsQueries.add(request.url.queryParameters);
         return stats(request);

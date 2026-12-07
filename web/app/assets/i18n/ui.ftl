@@ -33,6 +33,7 @@ language-it-tag-name = ISDT tag
 
 tab-breakdown = Breakdown
 tab-cards = Flashcards
+tab-match = Match
 tab-progress = Progress
 tab-audio = Audio lessons
 locale-label = Language of the page
@@ -330,6 +331,20 @@ listen-timeout = No sound after { $seconds } s. Try again.
 listen-made-by = { $model } read this.
 listen-play = Play
 listen-pause = Pause
+
+## The match tab
+
+match-intro = Select a phrase, then its translation in the other column. A line joins the two. You see the result after the last pair, or with Check.
+# Before the list of the languages that have a deck.
+match-language = Language:
+match-check = Check
+match-new-round = New round
+# $right: the pairs that belong together. $total: the pairs of the round.
+match-score = { $right } of { $total } right
+match-no-cards = No phrases to match yet. The decks of this language need cards with two words or more.
+# The marks of a phrase in the result.
+match-right = Right
+match-wrong = Wrong
 
 ## The progress tab
 

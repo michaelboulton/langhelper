@@ -9,6 +9,7 @@ All times are seconds since the epoch, in UTC. A day starts at 00:00 UTC.
 """
 
 import json
+import random
 import sqlite3
 import threading
 from datetime import UTC, datetime
@@ -22,6 +23,10 @@ DAY = 86400
 STATS_DAYS = 90
 # An audio lesson is finished when the position is this near the end.
 FINISHED_WITHIN = 5.0
+# The pairs of a round of the Match tab, and the phrases of each deck after
+# the last one that the user saw.
+MATCH_PAIRS = 5
+MATCH_EXTRA = 10
 
 TO_STUDY, TO_ENGLISH = "to_study", "to_english"
 # The user hears the clip of the answer field, and types the English or the
@@ -480,6 +485,60 @@ def get_review(user: str, review_id: int) -> dict:
     if row is None:
         raise NotFound(f"no review {review_id}")
     return dict(row)
+
+
+# The Match tab (README.md, "Match the phrases")
+
+
+def match_pairs(user: str, language: str, size: int = MATCH_PAIRS) -> list[dict]:
+    """Up to `size` phrases with their English, in a random order. From each
+    deck of the language: the phrases up to the last one that the user saw,
+    and MATCH_EXTRA more. No two pairs have a text in common."""
+    # shortcut: reads every card of the language, move the cut to SQL if slow
+    with _lock, db() as conn:
+        rows = conn.execute(
+            "SELECT c.deck_id, c.guid, c.direction, c.prompt, c.answers,"
+            " u.card_id IS NOT NULL AS seen FROM card c"
+            " JOIN deck d ON d.id = c.deck_id"
+            " LEFT JOIN user_card u ON u.card_id = c.id AND u.user_id = ?"
+            " WHERE d.language = ? AND NOT c.removed"
+            " ORDER BY c.deck_id, c.position",
+            (user, language),
+        ).fetchall()
+    # deck -> guid -> the note, in the order of the deck.
+    decks_: dict[int, dict[str, dict]] = {}
+    for row in rows:
+        note = decks_.setdefault(row["deck_id"], {}).setdefault(
+            row["guid"], {"seen": False}
+        )
+        note["seen"] = note["seen"] or bool(row["seen"])
+        answers = json.loads(row["answers"])
+        study, english = row["prompt"], " / ".join(answers)
+        if row["direction"] in STUDY_ANSWERS:
+            study, english = english, study
+        # A phrase, with no alternatives. A dictation card has no English.
+        if (
+            "pair" not in note
+            and len(answers) == 1
+            and english
+            and len(study.split()) > 1
+            and "/" not in study + english
+        ):
+            note["pair"] = {"study": study, "english": english}
+    pool = []
+    for notes in decks_.values():
+        phrases = [note for note in notes.values() if "pair" in note]
+        seen = [index for index, note in enumerate(phrases) if note["seen"]]
+        last = seen[-1] + 1 if seen else 0
+        pool += [note["pair"] for note in phrases[: last + MATCH_EXTRA]]
+    random.shuffle(pool)
+    pairs: list[dict] = []
+    used: set[str] = set()
+    for pair in pool:
+        if len(pairs) < size and not used & {pair["study"], pair["english"]}:
+            pairs.append(pair)
+            used |= {pair["study"], pair["english"]}
+    return pairs
 
 
 # The answers of the AI (tlhelper/explain)

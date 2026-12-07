@@ -8,6 +8,8 @@ POST /api/v1/reviews/{id}/rating  the user changes the automatic rating
 GET  /api/v1/flashcards/stats     the numbers of the user, or for an admin
                                   the numbers of the user in `of`
 GET  /api/v1/flashcards/users     the users whose numbers the user can see
+GET  /api/v1/flashcards/match     phrases with their English, for one round
+                                  of the Match tab
 GET  /api/v1/decks/{id}/media/{name}  an image or a sound clip of a card
 """
 
@@ -246,6 +248,15 @@ def users(user: User, admin: Admin) -> dict:
         "admin": admin,
         "users": [{"id": user, "name": OWN_NAME}, *others],
     }
+
+
+@router.get("/flashcards/match", response_model=schemas.MatchResponse, **UNSET)
+def match(
+    user: User, language: str = Query(description="A code of /api/v1/languages.")
+) -> dict:
+    """Phrases of the decks of one language with their English: the ones that
+    the user saw, and some after them. A match is not a review."""
+    return {"pairs": store.match_pairs(user, language)}
 
 
 @router.get(

@@ -28,6 +28,8 @@ const models = <String, Map<String, String>>{
   'RatingResponse': RatingResponse.fields,
   'FlashcardUser': FlashcardUser.fields,
   'UsersResponse': UsersResponse.fields,
+  'MatchPair': MatchPair.fields,
+  'MatchResponse': MatchResponse.fields,
   'StatsDay': StatsDay.fields,
   'StatsResponse': StatsResponse.fields,
   'ExplainQuestion': ExplainQuestion.fields,

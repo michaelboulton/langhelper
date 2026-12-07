@@ -24,6 +24,7 @@ language-it-tag-name = Étiquette ISDT
 
 tab-breakdown = Analyse
 tab-cards = Cartes
+tab-match = Associer
 tab-progress = Progrès
 tab-audio = Leçons audio
 locale-label = Langue de la page
@@ -287,6 +288,17 @@ listen-timeout = Pas de son après { $seconds } s. Réessayez.
 listen-made-by = { $model } a lu ceci.
 listen-play = Lire
 listen-pause = Pause
+
+## The match tab
+
+match-intro = Choisissez une expression, puis sa traduction dans l'autre colonne. Une ligne relie les deux. Vous voyez le résultat après la dernière paire, ou avec Vérifier.
+match-language = Langue :
+match-check = Vérifier
+match-new-round = Nouvelle manche
+match-score = { $right } sur { $total } correctes
+match-no-cards = Pas encore d'expressions à associer. Les paquets de cette langue ont besoin de cartes de deux mots ou plus.
+match-right = Correct
+match-wrong = Incorrect
 
 ## The progress tab
 

@@ -24,6 +24,7 @@ language-it-tag-name = ISDT-Tag
 
 tab-breakdown = Analyse
 tab-cards = Karteikarten
+tab-match = Zuordnen
 tab-progress = Fortschritt
 tab-audio = Hörlektionen
 locale-label = Sprache der Seite
@@ -287,6 +288,17 @@ listen-timeout = Kein Ton nach { $seconds } s. Versuchen Sie es noch einmal.
 listen-made-by = { $model } hat das vorgelesen.
 listen-play = Abspielen
 listen-pause = Pause
+
+## The match tab
+
+match-intro = Wählen Sie einen Ausdruck, dann seine Übersetzung in der anderen Spalte. Eine Linie verbindet die beiden. Das Ergebnis sehen Sie nach dem letzten Paar oder mit Prüfen.
+match-language = Sprache:
+match-check = Prüfen
+match-new-round = Neue Runde
+match-score = { $right } von { $total } richtig
+match-no-cards = Noch keine Ausdrücke zum Zuordnen. Die Stapel dieser Sprache brauchen Karten mit zwei oder mehr Wörtern.
+match-right = Richtig
+match-wrong = Falsch
 
 ## The progress tab
 

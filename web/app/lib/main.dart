@@ -10,6 +10,7 @@ import 'audio_lessons/lesson_view.dart';
 import 'breakdown/breakdown_tab.dart';
 import 'flashcards/flashcards_tab.dart';
 import 'i18n/i18n.dart';
+import 'match/match_tab.dart';
 import 'progress/progress_tab.dart';
 import 'progress/state.dart';
 import 'providers.dart';
@@ -57,6 +58,14 @@ class LanghelperApp extends StatelessWidget {
               GoRoute(
                 path: '/cards',
                 builder: (context, _) => const FlashcardsTab(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/match',
+                builder: (context, _) => const MatchTab(),
               ),
             ],
           ),
@@ -119,7 +128,7 @@ class LanghelperApp extends StatelessWidget {
 }
 
 /// The index of the Progress branch of the router.
-const progressTab = 2;
+const progressTab = 3;
 
 /// The title of the tab over the tabs, and the tab under them.
 class HomePage extends ConsumerStatefulWidget {
@@ -134,7 +143,7 @@ class HomePage extends ConsumerStatefulWidget {
 class _HomePageState extends ConsumerState<HomePage>
     with SingleTickerProviderStateMixin {
   late final _tabs = TabController(
-    length: 4,
+    length: 5,
     vsync: this,
     initialIndex: widget.shell.currentIndex,
   );
@@ -181,6 +190,7 @@ class _HomePageState extends ConsumerState<HomePage>
         title: switch (shell.currentIndex) {
           0 => const BreakdownTitle(),
           1 => const FlashcardsTitle(),
+          2 => const MatchTitle(),
           progressTab => const ProgressTitle(),
           _ => const AudioTitle(),
         },
@@ -195,6 +205,7 @@ class _HomePageState extends ConsumerState<HomePage>
           tabs: [
             Tab(text: i18n.t('tab-breakdown')),
             Tab(text: i18n.t('tab-cards')),
+            Tab(text: i18n.t('tab-match')),
             Tab(text: i18n.t('tab-progress')),
             Tab(text: i18n.t('tab-audio')),
           ],

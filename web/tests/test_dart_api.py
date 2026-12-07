@@ -20,6 +20,7 @@ FIXTURES = {
     "explain.json": schemas.ExplainResponse,
     "languages.json": schemas.LanguagesResponse,
     "locales.json": schemas.LocalesResponse,
+    "match.json": schemas.MatchResponse,
     "next.json": schemas.NextCard,
     "next_done.json": schemas.NoCard,
     "questions.json": schemas.QuestionsResponse,
