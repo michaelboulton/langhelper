@@ -12,6 +12,7 @@ import json
 import random
 import sqlite3
 import threading
+from collections.abc import Callable
 from datetime import UTC, datetime
 
 from fsrs import Card, Rating, Scheduler, State
@@ -490,10 +491,18 @@ def get_review(user: str, review_id: int) -> dict:
 # The Match tab (README.md, "Match the phrases")
 
 
-def match_pairs(user: str, language: str, size: int = MATCH_PAIRS) -> list[dict]:
+def match_pairs(
+    user: str,
+    language: str,
+    size: int = MATCH_PAIRS,
+    keep: Callable[[str], bool] | None = None,
+) -> list[dict]:
     """Up to `size` phrases with their English, in a random order. From each
     deck of the language: the phrases up to the last one that the user saw,
-    and MATCH_EXTRA more. No two pairs have a text in common."""
+    and MATCH_EXTRA more. No two pairs have a text in common.
+
+    keep: the round has single words in place of phrases, and only the words
+    for which keep(study text) is true."""
     # shortcut: reads every card of the language, move the cut to SQL if slow
     with _lock, db() as conn:
         rows = conn.execute(
@@ -521,7 +530,7 @@ def match_pairs(user: str, language: str, size: int = MATCH_PAIRS) -> list[dict]
             "pair" not in note
             and len(answers) == 1
             and english
-            and len(study.split()) > 1
+            and (len(study.split()) == 1 if keep else len(study.split()) > 1)
             and "/" not in study + english
         ):
             note["pair"] = {"study": study, "english": english}
@@ -535,7 +544,12 @@ def match_pairs(user: str, language: str, size: int = MATCH_PAIRS) -> list[dict]
     pairs: list[dict] = []
     used: set[str] = set()
     for pair in pool:
-        if len(pairs) < size and not used & {pair["study"], pair["english"]}:
+        if len(pairs) == size:
+            break
+        # keep can be slow (a language model), so it runs last.
+        if not used & {pair["study"], pair["english"]} and (
+            keep is None or keep(pair["study"])
+        ):
             pairs.append(pair)
             used |= {pair["study"], pair["english"]}
     return pairs

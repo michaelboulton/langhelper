@@ -286,9 +286,15 @@ class FlashcardsApi {
       UsersResponse.fromJson(await _api._json('GET', '/flashcards/users'));
 
   /// The pairs of one round of the Match tab.
-  Future<MatchResponse> match(String language) async => MatchResponse.fromJson(
-    await _api._json('GET', '/flashcards/match', query: {'language': language}),
-  );
+  /// [kind] is 'phrases' or 'words'.
+  Future<MatchResponse> match(String language, String kind) async =>
+      MatchResponse.fromJson(
+        await _api._json(
+          'GET',
+          '/flashcards/match',
+          query: {'language': language, 'kind': kind},
+        ),
+      );
 
   /// [of]: the `id` of another user, for an admin.
   Future<StatsResponse> stats({int? deck, String? of}) async =>

@@ -8,12 +8,13 @@ POST /api/v1/reviews/{id}/rating  the user changes the automatic rating
 GET  /api/v1/flashcards/stats     the numbers of the user, or for an admin
                                   the numbers of the user in `of`
 GET  /api/v1/flashcards/users     the users whose numbers the user can see
-GET  /api/v1/flashcards/match     phrases with their English, for one round
+GET  /api/v1/flashcards/match     phrases or words with their English, for one round
                                   of the Match tab
 GET  /api/v1/decks/{id}/media/{name}  an image or a sound clip of a card
 """
 
-from typing import Annotated, Any
+from functools import lru_cache, partial
+from typing import Annotated, Any, Literal
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -250,13 +251,43 @@ def users(user: User, admin: Admin) -> dict:
     }
 
 
+# Not in a round of single words: "na", "e", "the". PUNCT is here so that the
+# full stop of "na." does not make it a content word.
+FUNCTION_UPOS = {"ADP", "PRON", "DET", "CCONJ", "SCONJ", "PART", "PUNCT"}
+
+
+@lru_cache(maxsize=4096)
+def content_word(code: str, text: str) -> bool:
+    """The light model of the language gives this word a tag that is not of
+    a function word. See README.md, "Match the phrases", for the limits."""
+    sentences = LANGUAGES[code].analyze(text, variant="light", check=False)
+    return any(
+        word["upos"] not in FUNCTION_UPOS
+        for sentence in sentences
+        for word in sentence["words"]
+    )
+
+
 @router.get("/flashcards/match", response_model=schemas.MatchResponse, **UNSET)
 def match(
-    user: User, language: str = Query(description="A code of /api/v1/languages.")
+    user: User,
+    language: str = Query(description="A code of /api/v1/languages."),
+    kind: Literal["phrases", "words"] = Query(
+        "phrases",
+        description="phrases: cards with two words or more. words: cards"
+        " with one word that is not a function word.",
+    ),
 ) -> dict:
-    """Phrases of the decks of one language with their English: the ones that
-    the user saw, and some after them. A match is not a review."""
-    return {"pairs": store.match_pairs(user, language)}
+    """Phrases or single words of the decks of one language with their
+    English: the ones that the user saw, and some after them. A match is not
+    a review."""
+    keep = None
+    if kind == "words" and language in LANGUAGES:
+        keep = partial(content_word, language)
+    try:
+        return {"pairs": store.match_pairs(user, language, keep=keep)}
+    except ModelsMissing as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @router.get(

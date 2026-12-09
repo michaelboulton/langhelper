@@ -341,7 +341,10 @@ match-check = Check
 match-new-round = New round
 # $right: the pairs that belong together. $total: the pairs of the round.
 match-score = { $right } of { $total } right
-match-no-cards = No phrases to match yet. The decks of this language need cards with two words or more.
+# The switch between rounds of phrases and rounds of single words.
+match-kind-phrases = Phrases
+match-kind-words = Words
+match-no-cards = Nothing to match yet. The decks of this language have no cards of this kind.
 # The marks of a phrase in the result.
 match-right = Right
 match-wrong = Wrong

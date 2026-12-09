@@ -49,7 +49,7 @@ void main() {
     final server = FakeServer();
     await openMatch(tester, server);
     expect(address(tester), '/match');
-    expect(server.matchQueries.single, {'language': 'hr'});
+    expect(server.matchQueries.single, {'language': 'hr', 'kind': 'phrases'});
     // The first round is of a language with a deck.
     expect(find.text('Language:'), findsOne);
     expect(find.text('Croatian'), findsOne);
@@ -103,7 +103,7 @@ void main() {
     // Each study language is in the list, also one with no deck.
     await tap(tester, find.text('Croatian'));
     await tap(tester, find.text('German').last);
-    expect(server.matchQueries.last, {'language': 'de'});
+    expect(server.matchQueries.last, {'language': 'de', 'kind': 'phrases'});
     expect(find.text('2 of 5 right'), findsNothing);
     // The columns swap with each round.
     expect(
@@ -111,10 +111,14 @@ void main() {
       lessThan(tester.getCenter(find.text('Pijem kavu.')).dx),
     );
 
-    // A new round keeps the language.
+    // Single words in place of phrases.
+    await tap(tester, find.text('Words'));
+    expect(server.matchQueries.last, {'language': 'de', 'kind': 'words'});
+
+    // A new round keeps the language and the kind.
     await tap(tester, find.text('Check'));
     await tap(tester, find.text('New round'));
-    expect(server.matchQueries, hasLength(3));
-    expect(server.matchQueries.last, {'language': 'de'});
+    expect(server.matchQueries, hasLength(4));
+    expect(server.matchQueries.last, {'language': 'de', 'kind': 'words'});
   });
 }

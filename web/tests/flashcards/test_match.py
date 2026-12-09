@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 from tlhelper import app as service
-from tlhelper.flashcards import decks, store
+from tlhelper.flashcards import decks, routes, store
 from tlhelper.flashcards.grade import GOOD
 
 TOML = """
@@ -61,6 +61,34 @@ def test_no_two_pairs_of_a_round_share_a_text(deck_dir, make_apkg, clock):
     decks.import_decks()
     for _ in range(20):
         assert len(store.match_pairs("user-1", "hr")) == 1
+
+
+def test_a_round_of_single_words(deck_dir, make_apkg, clock, monkeypatch):
+    words = [("guid-on", "on", "na"), ("guid-sea", "sea", "more")]
+    add_deck(deck_dir, make_apkg, "basics", OTHERS + PHRASES + words)
+    decks.import_decks()
+    # Only the notes with one word and no alternatives.
+    pairs = store.match_pairs("user-1", "hr", 100, keep=lambda study: True)
+    assert sorted(pair["study"] for pair in pairs) == ["kuća", "more", "na"]
+    pairs = store.match_pairs("user-1", "hr", 100, keep=lambda study: study != "na")
+    assert sorted(pair["study"] for pair in pairs) == ["kuća", "more"]
+
+    tags = {"na": "ADP", "more": "NOUN", "kuća": "NOUN"}
+
+    class Tagger:
+        def analyze(self, text, *, variant, check):
+            return [{"words": [{"upos": tags[text]}, {"upos": "PUNCT"}]}]
+
+    monkeypatch.setitem(routes.LANGUAGES, "hr", Tagger())
+    routes.content_word.cache_clear()
+    client = TestClient(service.app)
+    for _ in range(5):
+        response = client.get(
+            "/api/v1/flashcards/match", params={"language": "hr", "kind": "words"}
+        )
+        studies_ = sorted(pair["study"] for pair in response.json()["pairs"])
+        assert studies_ == ["kuća", "more"]
+    routes.content_word.cache_clear()
 
 
 def test_the_route(deck_dir, make_apkg, clock):

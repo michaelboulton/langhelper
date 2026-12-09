@@ -97,6 +97,22 @@ class MatchTab extends ConsumerWidget {
                       ),
                     ],
                   ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final kind in const ['phrases', 'words'])
+                        ButtonSegment(
+                          value: kind,
+                          label: Text(i18n.t('match-kind-$kind')),
+                        ),
+                    ],
+                    selected: {state.kind},
+                    onSelectionChanged: (chosen) =>
+                        unawaited(match.newRound(kind: chosen.single)),
+                  ),
+                ),
                 const SizedBox(height: 16),
                 if (playable)
                   LinkLayer(

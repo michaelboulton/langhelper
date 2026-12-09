@@ -296,7 +296,9 @@ match-language = Langue :
 match-check = Vérifier
 match-new-round = Nouvelle manche
 match-score = { $right } sur { $total } correctes
-match-no-cards = Pas encore d'expressions à associer. Les paquets de cette langue ont besoin de cartes de deux mots ou plus.
+match-kind-phrases = Expressions
+match-kind-words = Mots
+match-no-cards = Rien à associer pour l'instant. Les paquets de cette langue n'ont pas de cartes de ce type.
 match-right = Correct
 match-wrong = Incorrect
 
