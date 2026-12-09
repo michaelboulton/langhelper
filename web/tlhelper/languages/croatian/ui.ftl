@@ -298,7 +298,9 @@ match-language = Jezik:
 match-check = Provjeri
 match-new-round = Nova runda
 match-score = Točno: { $right } od { $total }
-match-no-cards = Još nema izraza za spajanje. Špilovi ovog jezika trebaju kartice s dvije ili više riječi.
+match-kind-phrases = Izrazi
+match-kind-words = Riječi
+match-no-cards = Još nema ničega za spajanje. Špilovi ovog jezika nemaju kartice ove vrste.
 match-right = Točno
 match-wrong = Pogrešno
 

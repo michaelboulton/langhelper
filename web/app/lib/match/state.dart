@@ -22,6 +22,7 @@ class MatchState {
   const MatchState({
     this.languages,
     this.language,
+    this.kind = 'phrases',
     this.first = const [],
     this.second = const [],
     this.picks = const {},
@@ -37,6 +38,9 @@ class MatchState {
 
   /// The language of the round.
   final String? language;
+
+  /// What the round has: 'phrases' or 'words', the `kind` of the API.
+  final String kind;
 
   /// The two columns. The study language is in [first] in each second round.
   final List<Phrase> first;
@@ -75,12 +79,19 @@ class Match extends Notifier<MatchState> {
     return const MatchState();
   }
 
-  /// New pairs from the server, of [language] or of the language of now.
-  Future<void> newRound({String? language}) async {
+  /// New pairs from the server, of [language] and [kind] or of the ones of
+  /// now.
+  Future<void> newRound({String? language, String? kind}) async {
     final load = ++_load;
     var languages = state.languages;
     var code = language ?? state.language;
-    state = MatchState(languages: languages, language: code, loading: true);
+    final of = kind ?? state.kind;
+    state = MatchState(
+      languages: languages,
+      language: code,
+      kind: of,
+      loading: true,
+    );
     try {
       languages ??= {
         for (final deck in (await _api.flashcards.decks()).decks) deck.language,
@@ -88,7 +99,7 @@ class Match extends Notifier<MatchState> {
       code ??= languages.firstOrNull;
       final pairs = code == null
           ? const <MatchPair>[]
-          : (await _api.flashcards.match(code)).pairs;
+          : (await _api.flashcards.match(code, of)).pairs;
       if (!ref.mounted || load != _load) return;
       _studyFirst = !_studyFirst;
       final study = [
@@ -100,12 +111,18 @@ class Match extends Notifier<MatchState> {
       state = MatchState(
         languages: languages,
         language: code,
+        kind: of,
         first: _studyFirst ? study : english,
         second: (_studyFirst ? english : study)..shuffle(),
       );
     } on Object catch (error) {
       if (!ref.mounted || load != _load) return;
-      state = MatchState(languages: languages, language: code, error: error);
+      state = MatchState(
+        languages: languages,
+        language: code,
+        kind: of,
+        error: error,
+      );
     }
   }
 
@@ -116,6 +133,7 @@ class Match extends Notifier<MatchState> {
   }) => MatchState(
     languages: state.languages,
     language: state.language,
+    kind: state.kind,
     first: state.first,
     second: state.second,
     picks: picks ?? state.picks,

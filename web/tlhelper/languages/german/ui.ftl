@@ -296,7 +296,9 @@ match-language = Sprache:
 match-check = Prüfen
 match-new-round = Neue Runde
 match-score = { $right } von { $total } richtig
-match-no-cards = Noch keine Ausdrücke zum Zuordnen. Die Stapel dieser Sprache brauchen Karten mit zwei oder mehr Wörtern.
+match-kind-phrases = Ausdrücke
+match-kind-words = Wörter
+match-no-cards = Noch nichts zum Zuordnen. Die Stapel dieser Sprache haben keine Karten dieser Art.
 match-right = Richtig
 match-wrong = Falsch
 

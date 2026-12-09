@@ -603,6 +603,19 @@ it has one accepted answer and no `/`. So a single word and a note with
 alternatives such as "Elle a/egli a" are never in a round. No two pairs of a
 round have a text in common.
 
+The switch "Words" gives rounds of single words in place of phrases, with the
+same rule for each deck. The light model of the study language tags each word
+of a round, and a function word is not in the round: a preposition, a pronoun,
+a determiner, a conjunction or a particle (`FUNCTION_UPOS` in
+`flashcards/routes.py`), such as "na" in Croatian and "e" in Italian. This
+has two limits:
+
+- A model tags a word with no sentence less well. So a function word can be
+  in a round, and a content word can be absent.
+- The first round of words of a language waits for the light model. If a
+  heavy model is in memory, the load of the light model drops it (see "Light
+  and heavy models").
+
 ### Flashcard API
 
 | Route | Purpose |
@@ -613,7 +626,7 @@ round have a text in common.
 | `POST /api/v1/reviews/{id}/rating` | The body is `{"rating": 1}` to `{"rating": 4}`. Changes the rating of the last answer to a card |
 | `GET /api/v1/flashcards/stats?deck=1&of=sub` | The numbers of the user, for one deck or for all. `of` is the `sub` of another user. If the user is not an admin, `of` gives 403 |
 | `GET /api/v1/flashcards/users` | The users whose numbers the user can see, as `{"me": ..., "admin": false, "users": [{"id": ..., "name": ...}]}`. The first entry is the user |
-| `GET /api/v1/flashcards/match?language=hr` | The pairs of one round of the Match tab, in a random order, as `{"pairs": [{"study": ..., "english": ...}]}`. Empty if the decks of the language have no phrase |
+| `GET /api/v1/flashcards/match?language=hr&kind=phrases` | The pairs of one round of the Match tab, in a random order, as `{"pairs": [{"study": ..., "english": ...}]}`. `kind` is `phrases` (the default) or `words`. Empty if the decks of the language have no card of this kind |
 | `GET /api/v1/decks/{id}/media/{name}` | An image or a sound clip of a card of the deck. `next` and `answer` give these addresses in `media`, as `{"kind": "image", "url": ...}` |
 
 Not done yet: a hint, "skip", "suspend this card", and the automatic suspend of
@@ -1902,12 +1915,12 @@ the tab is `/#/match`.
 | File | What it has |
 | ---- | ----------- |
 | `state.dart` | The two columns, the pairs of the user and the result, with `flutter_riverpod`. |
-| `match_tab.dart` | The title, the language list, the columns in a `LinkLayer`, the result and the buttons. |
+| `match_tab.dart` | The title, the language list, the switch between phrases and words, the columns in a `LinkLayer`, the result and the buttons. |
 
 - The language list has the study languages of the Breakdown tab. The tab
   reads the decks one time, and the first round is of the first language
-  that has a deck. A language with no deck shows the note that it has no
-  phrases.
+  that has a deck. A language with no deck shows the note that it has
+  nothing to match.
 - A tap selects a phrase, and a tap in the other column makes the pair. A
   phrase has one partner, so a new pair replaces an older pair of the two
   phrases.

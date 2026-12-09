@@ -335,7 +335,7 @@
           "flashcards"
         ],
         "summary": "Match",
-        "description": "Phrases of the decks of one language with their English: the ones that\nthe user saw, and some after them. A match is not a review.",
+        "description": "Phrases or single words of the decks of one language with their\nEnglish: the ones that the user saw, and some after them. A match is not\na review.",
         "operationId": "match_api_v1_flashcards_match_get",
         "parameters": [
           {
@@ -348,6 +348,22 @@
               "title": "Language"
             },
             "description": "A code of /api/v1/languages."
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "phrases",
+                "words"
+              ],
+              "type": "string",
+              "description": "phrases: cards with two words or more. words: cards with one word that is not a function word.",
+              "default": "phrases",
+              "title": "Kind"
+            },
+            "description": "phrases: cards with two words or more. words: cards with one word that is not a function word."
           }
         ],
         "responses": {

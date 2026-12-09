@@ -296,7 +296,9 @@ match-language = Lingua:
 match-check = Controlla
 match-new-round = Nuovo turno
 match-score = { $right } su { $total } giuste
-match-no-cards = Ancora nessuna frase da abbinare. I mazzi di questa lingua hanno bisogno di carte con due o più parole.
+match-kind-phrases = Frasi
+match-kind-words = Parole
+match-no-cards = Ancora niente da abbinare. I mazzi di questa lingua non hanno carte di questo tipo.
 match-right = Giusto
 match-wrong = Sbagliato
 
