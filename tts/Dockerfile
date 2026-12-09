@@ -37,7 +37,7 @@ RUN cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
 # Stage 2: the server.
 FROM python:3.12-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.8 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13/uv /usr/local/bin/uv
 COPY --from=build /opt/omnivoice /opt/omnivoice
 
 # OpenMP for the ggml CPU backend; the Vulkan loader and the Mesa drivers

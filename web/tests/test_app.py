@@ -76,7 +76,7 @@ def client(tmp_path, monkeypatch):
     )
     # No `with`: the lifespan (and so the model warm-up) does not run.
     client = TestClient(service.app)
-    client.requested = requested  # ty: ignore[unresolved-attribute]
+    client.requested = requested  # ty: ignore[missing-attribute]
     return client
 
 
