@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 # A compiled module with no stubs, so ty cannot find it.
-import lameenc  # ty: ignore[unresolved-import]
+import lameenc  # ty: ignore[import-not-found]
 import miniaudio
 import numpy as np
 
