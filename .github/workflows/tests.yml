@@ -16,8 +16,13 @@ concurrency:
 jobs:
   prek:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # gitleaks reads every commit.
+          fetch-depth: 0
+          persist-credentials: false
       # For the ty hook, which runs `uv run`.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -48,6 +53,8 @@ jobs:
         working-directory: web/app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # The SDK of the image.
       - id: flutter-version
         working-directory: .
@@ -76,6 +83,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # The tests need the accents.db and glosses.db files from git lfs, but
       # not the decks.
       - run: git lfs ls-files --long --include "web/tlhelper/languages/*/*.db" > lfs-db-ids
@@ -129,3 +138,31 @@ jobs:
       # The browser tests open the build of the dart job in app/build/web.
       - run: uv run --no-sync pytest
         working-directory: web
+
+  images:
+    needs: prek
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile: [web/Dockerfile, tts/Dockerfile]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -f "$DOCKERFILE" .
+        env:
+          DOCKERFILE: ${{ matrix.dockerfile }}
+
+  # The one check that the ruleset of main requires. GitHub counts a skipped
+  # job as a pass, so this job always runs and reads each result.
+  ci:
+    if: always()
+    needs: [prek, dart, tests, images]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - run: jq -e 'all(.[]; .result == "success")' <<< "$NEEDS"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
