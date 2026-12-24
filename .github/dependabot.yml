@@ -1,11 +1,15 @@
 version: 2
 
 updates:
-  # The uv workspace: one uv.lock at the root for web/ and tts/.
+  # The uv workspace: one uv.lock at the root for web/ and tts/. Dependabot
+  # reads the Python version from .python-version, because the root
+  # pyproject.toml has no requires-python.
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       python:
         patterns: ["*"]
@@ -15,6 +19,8 @@ updates:
     directory: /web/app
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       dart:
         patterns: ["*"]
@@ -24,6 +30,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -32,6 +40,8 @@ updates:
     directories: [/web, /tts]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     ignore:
       # requires-python of web/ and tts/ is <3.13.
       - dependency-name: python
@@ -41,6 +51,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       pre-commit:
         patterns: ["*"]

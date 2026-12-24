@@ -2,6 +2,7 @@
 name = "langhelper-web"
 version = "0.1.0"
 description = "Sentence breakdown (part of speech, lemma, morphology) and grammar checks for study languages, with spaCy and transformer models"
+license = "GPL-3.0-only"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "authlib",
