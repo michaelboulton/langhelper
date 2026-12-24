@@ -2,7 +2,9 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-decks/
+# The Dockerfile copies decks/, so a fresh clone needs the folder.
+decks/*
+!decks/.gitkeep
 # Your own copy of example.fly.toml. See README.md.
 /fly.toml
 /voice-check/
