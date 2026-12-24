@@ -49,14 +49,17 @@ runs all three services on one machine and needs no login.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/), and
-[Flutter](https://docs.flutter.dev/get-started/install) for the page. For the
-containers, you need Docker with the compose plugin, and no Flutter: the image
-builds the page.
+You need [uv](https://docs.astral.sh/uv/), [Git LFS](https://git-lfs.com/),
+and [Flutter](https://docs.flutter.dev/get-started/install) for the page. For
+the containers, you need Git LFS and Docker with the compose plugin, and no
+Flutter: the image builds the page.
 
-1. Install the dependencies of both folders into one `.venv` at the root:
+1. Download the data files of the languages, then install the dependencies of
+   both folders into one `.venv` at the root. Without the data files, a
+   Croatian sentence fails with `file is not a database`:
 
    ```bash
+   git lfs pull
    uv sync --all-packages
    ```
 
@@ -68,7 +71,7 @@ builds the page.
    ```
 
    GitHub Actions runs prek and then these tests on `main` and on each pull
-   request, without the heavy models.
+   request, with the heavy models. It also builds the two images.
 
 3. Build the page, then start it at <http://localhost:8000/>, with no login.
    "Running locally" in `web/README.md` has the Flutter version:
